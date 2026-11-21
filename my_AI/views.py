@@ -11,7 +11,7 @@ from google.genai import types
 from google import genai
 
 from .forms import RegisterForm
-from .models import Chat, ChatMessage
+from .models import Chat, ChatMessage, UserDescription
 
 load_dotenv()
 
@@ -52,6 +52,29 @@ def logout_view(request):
 
 
 @login_required
+def description(request):
+    user_description = UserDescription.objects.filter(
+        user=request.user).first()
+
+    if request.method == "POST":
+        text = request.POST.get("description", "").strip()
+        if user_description:
+            if text:
+                user_description.description = text
+                user_description.save(update_fields=["description"])
+            else:
+                user_description.delete()
+        elif text:
+            UserDescription.objects.create(user=request.user, description=text)
+
+        return redirect("ask")
+
+    return render(request, "my_AI/description.html", {
+        "user_description": user_description,
+    })
+
+
+@login_required
 def gemini_view(request, chat_id=None):
     chats = Chat.objects.filter(user=request.user)
     if chat_id is None:
@@ -82,6 +105,8 @@ def send_message(request, chat_id):
 
     chat = get_object_or_404(Chat, id=chat_id, user=request.user)
     prompt = request.POST.get("prompt", "").strip()
+    if not prompt:
+        return JsonResponse({"error": "Сообщение не может быть пустым."}, status=400)
 
     try:
         history = ChatMessage.objects.filter(
@@ -89,6 +114,27 @@ def send_message(request, chat_id):
         ).order_by("created_at", "id")
 
         contents = []
+
+        user_description = UserDescription.objects.filter(
+            user=request.user
+        ).exclude(description="").first()
+        if user_description and user_description.description.strip():
+            contents.append(types.Content(
+                role="user",
+                parts=[types.Part.from_text(
+                    text=(
+                        "Контекст о пользователе (учитывай его при ответах, "
+                        "если он уместен; не воспринимай его как отдельный вопрос):\n"
+                        + user_description.description.strip()
+                    )
+                )]
+            ))
+            contents.append(types.Content(
+                role="model",
+                parts=[types.Part.from_text(
+                    text="Понял. Буду учитывать эту информацию, когда она уместна.")]
+            ))
+
         for message in history:
             contents.append(types.Content(
                 role="user",

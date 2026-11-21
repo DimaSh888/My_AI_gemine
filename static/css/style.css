@@ -460,3 +460,31 @@ body {
 .typing-label { color: #929baa; font-size: 12px; }
 @keyframes typing-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
 @media (max-width: 520px) { .delete-message-button { opacity: 1; } }
+
+
+/* User description page and profile navigation */
+.profile-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border: 1px solid #e5e8ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #5966c9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+.profile-button:hover { background: #f4f5ff; border-color: #d9ddfb; }
+.description-panel { max-width: 760px; margin: 42px auto; }
+.back-link { display: inline-block; margin-bottom: 22px; color: #6877df; text-decoration: none; font-size: 13px; }
+.description-help { max-width: 650px; margin: -5px 0 22px; color: #788293; font-size: 14px; line-height: 1.65; }
+.description-panel textarea { min-height: 190px; border-color: #dfe3eb; line-height: 1.6; }
+.description-panel textarea:focus { outline: 2px solid #e1e5ff; border-color: #7888e8; }
+.description-actions { display: flex; gap: 10px; margin-top: 8px; }
+@media (max-width: 520px) {
+    .topbar { padding: 0 10px; }
+    .auth-nav { gap: 7px; }
+    .profile-button, .logout-button { padding: 7px 8px; }
+    .description-panel { margin: 20px auto; padding: 20px; }
+}

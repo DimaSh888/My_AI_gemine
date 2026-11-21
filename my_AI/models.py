@@ -29,3 +29,12 @@ class ChatMessage(models.Model):
 
     def __str__(self):
         return f"{self.user.username}: {self.prompt[:50]}"
+
+
+class UserDescription(models.Model):
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="description")
+    description = models.TextField()
+
+    def __str__(self):
+        return f"{self.description}"
