@@ -1,24 +1,24 @@
 {% extends 'base.html' %}
 
-{% block title %}О себе — ChatGemini{% endblock %}
+{% block title %}About me — ChatGemini{% endblock %}
 
 {% block content %}
 <section class="panel description-panel">
-    <a class="back-link" href="{% url 'ask' %}">← Вернуться к чатам</a>
-    <h1>Информация о себе</h1>
+    <a class="back-link" href="{% url 'ask' %}">← Back to chats</a>
+    <h1>About me</h1>
     <p class="description-help">
-        Напишите то, что Gemini полезно знать о вас: ваши интересы, уровень знаний,
-        предпочтения в объяснениях или над чем вы работаете.
-        Это описание будет добавляться к контексту запросов. Поле можно оставить пустым.
+        Write information that may help Gemini understand you: your interests, knowledge level,
+        explanation preferences, or what you are working on.
+        This description will be added to your prompts. You can leave this field empty.
     </p>
     <form method="post" class="form-stack">
         {% csrf_token %}
-        <label for="description">Ваше описание</label>
+        <label for="description">Your description</label>
         <textarea id="description" name="description" rows="9"
-                  maxlength="5000" placeholder="Например: я изучаю Python, предпочитаю подробные объяснения с примерами...">{{ user_description.description|default_if_none:"" }}</textarea>
+                  maxlength="5000" placeholder="For example: I am learning Python and prefer detailed explanations with examples...">{{ user_description.description|default_if_none:"" }}</textarea>
         <div class="description-actions">
-            <button class="button" type="submit">Сохранить</button>
-            <a class="button button-secondary" href="{% url 'ask' %}">Отмена</a>
+            <button class="button" type="submit">Save</button>
+            <a class="button button-secondary" href="{% url 'ask' %}">Cancel</a>
         </div>
     </form>
 </section>

@@ -7,22 +7,17 @@
 <div class="chat-layout">
     <aside class="sidebar">
         <div class="sidebar-top">
-            <a class="sidebar-brand" href="{% url 'ask' %}">
-                <span class="brand-mark" aria-hidden="true">✦</span>
-                <span>Chat<span class="brand-accent">Gemini</span></span>
-            </a>
             <form method="post" action="{% url 'new_chat' %}">
                 {% csrf_token %}
                 <button class="new-chat-button" type="submit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    <span>Новый чат</span>
-                    <kbd>Ctrl K</kbd>
+                    <span>New chat</span>
                 </button>
             </form>
         </div>
 
-        <div class="sidebar-section-title">Недавние</div>
-        <nav class="chat-list" aria-label="История чатов">
+        <div class="sidebar-section-title">Recent</div>
+        <nav class="chat-list" aria-label="Chat history">
             {% for item in chats %}
                 <div class="chat-list-item {% if item.id == active_chat.id %}active{% endif %}">
                     <a href="{% url 'chat_detail' item.id %}" title="{{ item.title }}">
@@ -30,15 +25,15 @@
                         <span class="chat-list-title">{{ item.title|truncatechars:30 }}</span>
                     </a>
                     <form method="post" action="{% url 'delete_chat' item.id %}"
-                          onsubmit="return confirm('Удалить этот чат вместе со всеми сообщениями?');">
+                          onsubmit="return confirm('Delete this chat and all its messages?');">
                         {% csrf_token %}
-                        <button class="delete-chat-button" type="submit" title="Удалить чат" aria-label="Удалить чат">
+                        <button class="delete-chat-button" type="submit" title="Delete chat" aria-label="Delete chat">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
                         </button>
                     </form>
                 </div>
             {% empty %}
-                <p class="empty-sidebar">Здесь пока нет чатов</p>
+                <p class="empty-sidebar">No chats yet</p>
             {% endfor %}
         </nav>
 
@@ -46,16 +41,16 @@
             <div class="user-avatar">{{ user.username|first|upper }}</div>
             <div class="sidebar-user-info">
                 <strong>{{ user.username }}</strong>
-                <span>Личный аккаунт</span>
+                <span>Personal account</span>
             </div>
-            <span class="online-dot" title="Аккаунт активен"></span>
+            <span class="online-dot" title="Account active"></span>
         </div>
     </aside>
 
     <section class="chat-main">
         <div class="chat-heading">
             <div class="chat-heading-title">
-                <span class="heading-overline">ТЕКУЩИЙ ДИАЛОГ</span>
+                <span class="heading-overline">CURRENT CHAT</span>
                 <span class="active-chat-title">{{ active_chat.title|truncatechars:45 }}</span>
             </div>
             <div class="model-pill"><span class="model-status-dot"></span> Gemini</div>
@@ -67,13 +62,13 @@
                     <article class="message-row user-row">
                         <div class="message-avatar user-avatar">{{ user.username|first|upper }}</div>
                         <div class="message-content">
-                            <div class="message-author">Вы</div>
+                            <div class="message-author">You</div>
                             <div class="message-text user-message-text">{{ message.prompt|linebreaksbr }}</div>
                         </div>
                         <form method="post" action="{% url 'ask_delete' message.id %}"
-                              onsubmit="return confirm('Удалить это сообщение и ответ Gemini?');">
+                              onsubmit="return confirm('Delete this message and Gemini’s reply?');">
                             {% csrf_token %}
-                            <button class="delete-message-button" type="submit" title="Удалить сообщение" aria-label="Удалить сообщение">×</button>
+                            <button class="delete-message-button" type="submit" title="Delete message" aria-label="Delete message">×</button>
                         </form>
                     </article>
                     <article class="message-row assistant-row">
@@ -87,13 +82,13 @@
             {% else %}
                 <div class="welcome">
                     <div class="welcome-mark">✦</div>
-                    <span class="welcome-eyebrow">ВАШ AI-ПОМОЩНИК</span>
-                    <h1>О чём поговорим?</h1>
-                    <p>Задайте вопрос, поделитесь идеей или начните новую задачу.</p>
+                    <span class="welcome-eyebrow">YOUR AI ASSISTANT</span>
+                    <h1>What would you like to talk about?</h1>
+                    <p>Ask a question, share an idea, or start a new task.</p>
                     <div class="welcome-suggestions" aria-hidden="true">
-                        <div><span>✧</span> Объяснить сложную тему</div>
-                        <div><span>⌘</span> Помочь с кодом</div>
-                        <div><span>↗</span> Придумать новую идею</div>
+                        <div><span>✧</span> Explain a difficult topic</div>
+                        <div><span>⌘</span> Help with code</div>
+                        <div><span>↗</span> Come up with a new idea</div>
                     </div>
                 </div>
             {% endif %}
@@ -105,12 +100,12 @@
             <form method="post" class="composer" id="composer"
                   data-send-url="{% url 'send_message' active_chat.id %}">
                 {% csrf_token %}
-                <textarea id="prompt" name="prompt" rows="1" placeholder="Напишите сообщение Gemini..." required></textarea>
-                <button type="submit" class="send-button" aria-label="Отправить сообщение" title="Отправить">
+                <textarea id="prompt" name="prompt" rows="1" placeholder="Message Gemini..." required></textarea>
+                <button type="submit" class="send-button" aria-label="Send message" title="Send">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                 </button>
             </form>
-            <p class="composer-hint">Gemini может допускать ошибки. Проверяйте важную информацию.</p>
+            <p class="composer-hint">Gemini can make mistakes. Check important information.</p>
         </div>
     </section>
 </div>
@@ -138,7 +133,7 @@
         content.className = "message-content";
         const author = document.createElement("div");
         author.className = "message-author";
-        author.textContent = kind === "user" ? "Вы" : "Gemini";
+        author.textContent = kind === "user" ? "You" : "Gemini";
         const body = document.createElement("div");
         body.className = `message-text ${kind === "user" ? "user-message-text" : ""}`;
         body.textContent = text;
@@ -152,7 +147,7 @@
     function addLoadingRow() {
         const result = addMessageRow("assistant", "");
         result.row.classList.add("loading-row");
-        result.body.innerHTML = '<span class="typing-indicator" aria-label="Gemini печатает"><i></i><i></i><i></i></span><span class="typing-label">Gemini формирует ответ…</span>';
+        result.body.innerHTML = '<span class="typing-indicator" aria-label="Gemini is typing"><i></i><i></i><i></i></span><span class="typing-label">Gemini is generating a response…</span>';
         return result;
     }
 
@@ -200,7 +195,7 @@
                 headers: { "X-Requested-With": "XMLHttpRequest" }
             });
             const data = await response.json();
-            if (!response.ok) throw new Error(data.error || "Не удалось получить ответ.");
+            if (!response.ok) throw new Error(data.error || "Could not get a response.");
 
             loading.body.textContent = data.answer;
             loading.row.classList.remove("loading-row");
@@ -210,7 +205,7 @@
             if (activeLink && data.chat_title) activeLink.textContent = data.chat_title;
         } catch (error) {
             loading.row.remove();
-            errorBox.textContent = error.message || "Ошибка при отправке сообщения.";
+            errorBox.textContent = error.message || "Error sending the message.";
             errorBox.hidden = false;
         } finally {
             sendButton.disabled = false;

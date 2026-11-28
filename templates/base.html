@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
 </head>
 <body>
     <header class="topbar">
@@ -18,23 +18,67 @@
             <span>Chat<span class="brand-accent">Gemini</span></span>
         </a>
         <nav class="auth-nav">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">Dark mode</button>
             {% if user.is_authenticated %}
                 <span class="username">{{ user.username }}</span>
-                <a class="profile-button" href="{% url 'description' %}">О себе</a>
                 <form method="post" action="{% url 'logout' %}" class="inline-form">
                     {% csrf_token %}
-                    <button class="logout-button" type="submit" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
+                    <button class="logout-button" type="submit" title="Log out" aria-label="Log out">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg>
-                        <span>Выйти</span>
+                        <span>Log out</span>
                     </button>
                 </form>
             {% else %}
-                <a class="button" href="{% url 'login' %}">Войти</a>
+                <a class="button" href="{% url 'login' %}">Sign in</a>
             {% endif %}
         </nav>
     </header>
     <main class="container {% block main_class %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const button = document.getElementById("theme-toggle");
+            const storageKey = "chatgemini-theme";
+
+            let theme = "light";
+            try {
+                const savedTheme = localStorage.getItem(storageKey);
+                if (savedTheme === "dark" || savedTheme === "light") {
+                    theme = savedTheme;
+                }
+            } catch (error) {
+                // The theme switch still works for this page if storage is unavailable.
+            }
+
+            function applyTheme(value) {
+                theme = value;
+                root.setAttribute("data-theme", value);
+                if (button) {
+                    button.textContent = value === "dark" ? "Light mode" : "Dark mode";
+                    button.setAttribute("aria-label", value === "dark" ? "Switch to light theme" : "Switch to dark theme");
+                }
+                const themeColor = document.querySelector('meta[name="theme-color"]');
+                if (themeColor) {
+                    themeColor.setAttribute("content", value === "dark" ? "#171a22" : "#f7f8fa");
+                }
+            }
+
+            applyTheme(theme);
+
+            if (button) {
+                button.addEventListener("click", () => {
+                    const nextTheme = theme === "dark" ? "light" : "dark";
+                    applyTheme(nextTheme);
+                    try {
+                        localStorage.setItem(storageKey, nextTheme);
+                    } catch (error) {
+                        // Theme changes remain active until the page is reloaded.
+                    }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

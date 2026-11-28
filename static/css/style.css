@@ -488,3 +488,145 @@ body {
     .profile-button, .logout-button { padding: 7px 8px; }
     .description-panel { margin: 20px auto; padding: 20px; }
 }
+
+
+/* Theme switcher and dark theme */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--sidebar);
+    color: var(--text);
+    font: 600 12px 'DM Sans', Arial, sans-serif;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, color .18s;
+}
+.theme-toggle:hover { background: var(--hover); }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --sidebar: #1d2029;
+    --page: #171a22;
+    --text: #e7eaf1;
+    --muted: #a0a8b8;
+    --line: #303543;
+    --hover: #2a3040;
+    --accent: #9aa6ff;
+    --accent-soft: #292e49;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .chat-main { background: var(--page); color: var(--text); }
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .composer,
+:root[data-theme="dark"] .welcome-suggestions div,
+:root[data-theme="dark"] .new-chat-button,
+:root[data-theme="dark"] .profile-button,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea {
+    background: #202430;
+    color: var(--text);
+    border-color: var(--line);
+}
+:root[data-theme="dark"] .topbar { border-bottom-color: var(--line); }
+:root[data-theme="dark"] .brand,
+:root[data-theme="dark"] .sidebar-brand,
+:root[data-theme="dark"] .sidebar-user-info strong,
+:root[data-theme="dark"] .active-chat-title,
+:root[data-theme="dark"] .welcome h1,
+:root[data-theme="dark"] .message-author,
+:root[data-theme="dark"] .message-text,
+:root[data-theme="dark"] .user-message-text,
+:root[data-theme="dark"] .chat-list-item > a,
+:root[data-theme="dark"] .username { color: var(--text); }
+:root[data-theme="dark"] .sidebar { background: var(--sidebar); border-right-color: var(--line); }
+:root[data-theme="dark"] .chat-heading { border-bottom-color: var(--line); }
+:root[data-theme="dark"] .chat-list-item:hover,
+:root[data-theme="dark"] .chat-list-item.active,
+:root[data-theme="dark"] .new-chat-button:hover { background: var(--hover); border-color: var(--line); }
+:root[data-theme="dark"] .chat-list-item.active > a { color: #aab3ff; }
+:root[data-theme="dark"] .sidebar-bottom { border-top-color: var(--line); }
+:root[data-theme="dark"] .model-pill { background: #222735; color: #b7bfd0; border-color: var(--line); }
+:root[data-theme="dark"] .welcome-mark { background: #292e49; border-color: #3b426b; color: #aab3ff; }
+:root[data-theme="dark"] .welcome-suggestions div { color: #c0c6d4; box-shadow: none; }
+:root[data-theme="dark"] .user-message-text { background: #252b3a; border-color: #343c50; color: #e7eaf1; }
+:root[data-theme="dark"] .composer textarea { background: transparent; color: var(--text); }
+:root[data-theme="dark"] .composer textarea::placeholder { color: #858ea1; }
+:root[data-theme="dark"] .theme-toggle { background: #292e3b; border-color: #3a4151; color: #e7eaf1; }
+:root[data-theme="dark"] .button-secondary { background: #41495a; }
+:root[data-theme="dark"] .error { background: #482a31; color: #ffc5cb; border-color: #70404a; }
+:root[data-theme="dark"] .description-panel textarea:focus { outline-color: #5965a8; }
+:root[data-theme="dark"] a { color: #aab3ff; }
+:root[data-theme="dark"] .button { color: #fff; }
+:root[data-theme="dark"] .delete-chat-button:hover,
+:root[data-theme="dark"] .delete-message-button:hover { background: #482a31; }
+:root[data-theme="dark"] .helptext,
+:root[data-theme="dark"] .form-footer { color: #a0a8b8; }
+
+/* Complete dark-theme overrides for all application pages */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --sidebar: #1d2029;
+    --page: #171a22;
+    --text: #e7eaf1;
+    --muted: #a0a8b8;
+    --line: #303543;
+    --hover: #2a3040;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app-main,
+html[data-theme="dark"] .chat-layout,
+html[data-theme="dark"] .chat-main {
+    background: var(--page) !important;
+    color: var(--text) !important;
+}
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .composer,
+html[data-theme="dark"] .new-chat-button,
+html[data-theme="dark"] .profile-button,
+html[data-theme="dark"] .welcome-suggestions div,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea {
+    background-color: #202430 !important;
+    color: var(--text) !important;
+    border-color: var(--line) !important;
+}
+html[data-theme="dark"] .sidebar { background: var(--sidebar) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .chat-heading { border-color: var(--line) !important; }
+html[data-theme="dark"] .chat-list-item:hover,
+html[data-theme="dark"] .chat-list-item.active,
+html[data-theme="dark"] .new-chat-button:hover { background: var(--hover) !important; }
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .sidebar-brand,
+html[data-theme="dark"] .sidebar-user-info strong,
+html[data-theme="dark"] .active-chat-title,
+html[data-theme="dark"] .welcome h1,
+html[data-theme="dark"] .message-author,
+html[data-theme="dark"] .message-text,
+html[data-theme="dark"] .chat-list-item > a,
+html[data-theme="dark"] .username,
+html[data-theme="dark"] .form-footer,
+html[data-theme="dark"] label { color: var(--text) !important; }
+html[data-theme="dark"] .user-message-text { background: #252b3a !important; color: #e7eaf1 !important; border-color: #343c50 !important; }
+html[data-theme="dark"] .composer textarea { background: transparent !important; color: var(--text) !important; }
+html[data-theme="dark"] .composer textarea::placeholder,
+html[data-theme="dark"] .description-help,
+html[data-theme="dark"] .helptext,
+html[data-theme="dark"] .empty-sidebar,
+html[data-theme="dark"] .sidebar-user-info span,
+html[data-theme="dark"] .welcome p,
+html[data-theme="dark"] .typing-label { color: #a0a8b8 !important; }
+html[data-theme="dark"] .theme-toggle { background: #292e3b !important; border-color: #3a4151 !important; color: #e7eaf1 !important; }
+html[data-theme="dark"] .model-pill { background: #222735 !important; color: #b7bfd0 !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .welcome-mark,
+html[data-theme="dark"] .ai-avatar { background: #292e49 !important; color: #aab3ff !important; }
+html[data-theme="dark"] .assistant-tag { background: #292e49 !important; color: #aab3ff !important; }
+html[data-theme="dark"] .error { background: #482a31 !important; color: #ffc5cb !important; border-color: #70404a !important; }
+html[data-theme="dark"] .button { color: #fff !important; }
+html[data-theme="dark"] a { color: #aab3ff; }
+html[data-theme="dark"] .button a,
+html[data-theme="dark"] a.button { color: #fff !important; }
