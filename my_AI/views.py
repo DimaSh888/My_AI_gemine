@@ -114,7 +114,6 @@ def send_message(request, chat_id):
     if not prompt:
         return JsonResponse({"error": "Сообщение не может быть пустым."}, status=400)
 
-    # Выбранная модель проверяется по разрешённому списку.
     model_form = ModelSelectionForm({"model": request.POST.get(
         "model", request.session.get("selected_model", "gemini-3.5-flash-lite")
     )})
