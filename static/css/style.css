@@ -630,3 +630,26 @@ html[data-theme="dark"] .button { color: #fff !important; }
 html[data-theme="dark"] a { color: #aab3ff; }
 html[data-theme="dark"] .button a,
 html[data-theme="dark"] a.button { color: #fff !important; }
+
+
+/* Model selector in the chat header */
+.model-picker {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+.model-select {
+    max-width: 190px;
+    padding: 7px 30px 7px 11px;
+    border: 1px solid #e9edf2;
+    border-radius: 20px;
+    background: #fbfcfd;
+    color: #687383;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.model-select:focus {
+    outline: 2px solid #d9e4ff;
+    outline-offset: 1px;
+}

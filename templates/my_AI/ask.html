@@ -53,7 +53,11 @@
                 <span class="heading-overline">CURRENT CHAT</span>
                 <span class="active-chat-title">{{ active_chat.title|truncatechars:45 }}</span>
             </div>
-            <div class="model-pill"><span class="model-status-dot"></span> Gemini</div>
+            <form class="model-picker" id="model-form" method="post"
+                  action="{% url 'select_model' %}">
+                {% csrf_token %}
+                {{ model_form.model }}
+            </form>
         </div>
 
         <div class="conversation" id="conversation">
@@ -100,6 +104,8 @@
             <form method="post" class="composer" id="composer"
                   data-send-url="{% url 'send_message' active_chat.id %}">
                 {% csrf_token %}
+                <input type="hidden" name="model" id="selected-model"
+                       value="{{ selected_model }}">
                 <textarea id="prompt" name="prompt" rows="1" placeholder="Message Gemini..." required></textarea>
                 <button type="submit" class="send-button" aria-label="Send message" title="Send">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
@@ -115,6 +121,30 @@
     const composer = document.getElementById("composer");
     const sendButton = composer.querySelector(".send-button");
     const errorBox = document.getElementById("chat-error");
+    const modelForm = document.getElementById("model-form");
+    const modelSelect = modelForm.querySelector("select");
+    const selectedModelInput = document.getElementById("selected-model");
+
+    // Модель сохраняется в Django-сессии при изменении выбора.
+    modelForm.addEventListener("change", async function () {
+        selectedModelInput.value = modelSelect.value;
+        const formData = new FormData(modelForm);
+
+        try {
+            const response = await fetch(modelForm.action, {
+                method: "POST",
+                body: formData,
+                headers: { "X-Requested-With": "XMLHttpRequest" }
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw new Error("Could not save the selected model.");
+            }
+        } catch (error) {
+            errorBox.textContent = error.message;
+            errorBox.hidden = false;
+        }
+    });
 
     function scrollConversation() {
         conversation.scrollTop = conversation.scrollHeight;

@@ -9,8 +9,9 @@ from django.http import JsonResponse
 from django.utils import timezone
 from google.genai import types
 from google import genai
+from django.views.decorators.http import require_POST
 
-from .forms import RegisterForm
+from .forms import RegisterForm, ModelSelectionForm
 from .models import Chat, ChatMessage
 
 load_dotenv()
@@ -67,12 +68,40 @@ def gemini_view(request, chat_id=None):
         chat=chat, user=request.user
     ).order_by("created_at", "id")
 
+    selected_model = request.session.get(
+        "selected_model", "gemini-3.5-flash-lite"
+    )
+    model_form = ModelSelectionForm(initial={"model": selected_model})
+
     return render(request, "my_AI/ask.html", {
         "chats": chats,
         "active_chat": chat,
         "messages": messages,
         "error": error,
+        "model_form": model_form,
+        "selected_model": selected_model,
     })
+
+
+@login_required
+@require_POST
+def select_model(request):
+    form = ModelSelectionForm(request.POST)
+
+    if form.is_valid():
+        selected_model = form.cleaned_data["model"]
+
+        request.session["selected_model"] = selected_model
+
+        return JsonResponse({
+            "success": True,
+            "model": selected_model
+        })
+
+    return JsonResponse({
+        "success": False,
+        "errors": form.errors
+    }, status=400)
 
 
 @login_required
@@ -84,6 +113,16 @@ def send_message(request, chat_id):
     prompt = request.POST.get("prompt", "").strip()
     if not prompt:
         return JsonResponse({"error": "Сообщение не может быть пустым."}, status=400)
+
+    # Выбранная модель проверяется по разрешённому списку.
+    model_form = ModelSelectionForm({"model": request.POST.get(
+        "model", request.session.get("selected_model", "gemini-3.5-flash-lite")
+    )})
+    if not model_form.is_valid():
+        return JsonResponse({"error": "Выбрана неизвестная модель."}, status=400)
+
+    selected_model = model_form.cleaned_data["model"]
+    request.session["selected_model"] = selected_model
 
     try:
         history = ChatMessage.objects.filter(
@@ -108,7 +147,7 @@ def send_message(request, chat_id):
         ))
 
         response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
+            model=selected_model,
             contents=contents
         )
         answer = response.text
